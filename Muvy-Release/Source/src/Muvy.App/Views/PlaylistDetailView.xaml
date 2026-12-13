@@ -1,0 +1,76 @@
+<UserControl x:Class="Muvy.App.Views.PlaylistDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Muvy.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource HeaderGradientBrush}" Padding="32,24,24,22">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid Width="190" Height="190">
+                    <Border CornerRadius="12" Background="{DynamicResource ElevatedBrush}">
+                        <Grid>
+                            <Border CornerRadius="12">
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding Artwork}" Stretch="UniformToFill" />
+                            </Border.Background>
+                            </Border>
+                            <Path Data="{StaticResource IconPlaylist}" Width="48" Height="48" Stretch="Uniform"
+                                  Fill="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Visibility="{Binding Artwork, Converter={StaticResource NullToVisibility}, ConverterParameter='invert'}" />
+                        </Grid>
+                    </Border>
+                    <Button Command="{Binding ArtworkCommand}" Style="{StaticResource IconButton}" ToolTip="Change artwork"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8" Background="{DynamicResource OverlayBrush}">
+                        <Path Data="{StaticResource IconEdit}" Width="15" Height="15" Stretch="Uniform" Fill="White" />
+                    </Button>
+                </Grid>
+
+                <StackPanel Grid.Column="1" Margin="26,4,0,0" VerticalAlignment="Bottom">
+                    <TextBlock Text="PLAYLIST" Style="{StaticResource OverlineText}" />
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="44" Margin="0,6,0,0" TextWrapping="Wrap" MaxHeight="120" />
+                    <TextBlock Text="{Binding Meta}" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Command="{Binding PlayCommand}" Style="{StaticResource PlayButton}" Width="48" Height="48">
+                            <Path Data="{StaticResource IconPlay}" Width="18" Height="18" Stretch="Uniform"
+                                  Fill="{DynamicResource AccentForegroundBrush}" Margin="3,0,0,0" />
+                        </Button>
+                        <Button Command="{Binding ShuffleCommand}" Style="{StaticResource IconButton}" Margin="10,0,0,0" Width="40" Height="40" ToolTip="Shuffle">
+                            <Path Data="{StaticResource IconShuffle}" Width="19" Height="19" Stretch="Uniform" Fill="{DynamicResource TextPrimaryBrush}" />
+                        </Button>
+                        <Button Command="{Binding AddSongsCommand}" Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Padding="14,8">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconPlus}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="Add songs" Margin="7,0,0,0" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Margin="10,0,0,0" Width="40" Height="40" ToolTip="More playlist actions">
+                            <Button.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Rename playlist" Command="{Binding PlacementTarget.DataContext.RenameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <MenuItem Header="Duplicate playlist" Command="{Binding PlacementTarget.DataContext.DuplicateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <MenuItem Header="Change artwork…" Command="{Binding PlacementTarget.DataContext.ArtworkCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <MenuItem Header="Remove artwork" Command="{Binding PlacementTarget.DataContext.RemoveArtworkCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <MenuItem Header="Export as M3U…" Command="{Binding PlacementTarget.DataContext.ExportCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <Separator />
+                                    <MenuItem Header="Delete playlist" Command="{Binding PlacementTarget.DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                            <Path Data="{StaticResource IconMore}" Width="18" Height="18" Stretch="Uniform" Fill="{DynamicResource TextPrimaryBrush}" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <controls:SongTable x:Name="Table" Grid.Row="1" ItemsSource="{Binding Rows}" ShowAlbum="True" AllowDragDrop="True"
+                            Margin="32,16,24,8" EmptyText="This playlist is empty. Use “Add songs” to fill it." />
+    </Grid>
+</UserControl>

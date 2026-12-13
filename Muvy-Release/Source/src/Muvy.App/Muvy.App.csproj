@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Muvy.App</RootNamespace>
+    <AssemblyName>Muvy</AssemblyName>
+    <ApplicationIcon>Assets\Muvy.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.2</Version>
+    <FileVersion>1.1.2.0</FileVersion>
+    <AssemblyVersion>1.1.2.0</AssemblyVersion>
+    <Product>Muvy</Product>
+    <Description>Muvy — a premium local music player for Windows</Description>
+    <Company>Muvy</Company>
+    <Copyright>Muvy</Copyright>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Muvy.Core\Muvy.Core.csproj" />
+    <ProjectReference Include="..\Muvy.Data\Muvy.Data.csproj" />
+    <ProjectReference Include="..\Muvy.Audio\Muvy.Audio.csproj" />
+    <ProjectReference Include="..\Muvy.Library\Muvy.Library.csproj" />
+    <ProjectReference Include="..\Muvy.Infrastructure\Muvy.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Muvy.ico" />
+  </ItemGroup>
+</Project>

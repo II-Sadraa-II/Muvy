@@ -1,0 +1,47 @@
+<UserControl x:Class="Muvy.App.Views.PlaylistsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="32,20,24,8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+            <StackPanel>
+                <TextBlock Text="Playlists" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{Binding CountText}" Style="{StaticResource PageHeaderSubtle}" Margin="0,4,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button Command="{Binding ImportCommand}" Content="Import M3U" Style="{StaticResource GhostButton}" Margin="0,0,10,0" />
+                <Button Command="{Binding CreateCommand}" Style="{StaticResource PrimaryButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconPlus}" Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource AccentForegroundBrush}" />
+                        <TextBlock Text="New playlist" Margin="7,0,0,0" Foreground="{DynamicResource AccentForegroundBrush}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <ItemsControl ItemsSource="{Binding Playlists}" ItemTemplate="{StaticResource PlaylistCardTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <Border Style="{StaticResource SurfaceCard}" Padding="40" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,10,20,20"
+                        Visibility="{Binding ShowEmpty, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Create your first playlist" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,18" TextWrapping="Wrap" MaxWidth="430"
+                                   Text="Build collections for any mood. Playlists are saved on this computer and work offline." />
+                        <Button Command="{Binding CreateCommand}" Content="New playlist" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

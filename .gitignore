@@ -1,0 +1,18 @@
+# Build artifacts
+**/bin/
+**/obj/
+*.user
+.vs/
+TestResults/
+
+# Installer / portable binaries are published as GitHub Release assets, not committed
+*.exe
+*.msi
+*.zip
+
+# Local app data / databases
+*.db
+*.sqlite
+*.sqlite3
+localappdata-test/
+muvy-install-test/

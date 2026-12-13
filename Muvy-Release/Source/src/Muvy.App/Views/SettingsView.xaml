@@ -1,0 +1,333 @@
+<UserControl x:Class="Muvy.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="SettingsCard" TargetType="Border" BasedOn="{StaticResource SurfaceCard}">
+            <Setter Property="Padding" Value="22" />
+            <Setter Property="Margin" Value="0,0,20,14" />
+        </Style>
+        <Style x:Key="SettingTitle" TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="SettingHint" TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+            <Setter Property="Margin" Value="0,3,0,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="MaxWidth" Value="520" />
+        </Style>
+        <Style x:Key="SectionHead" TargetType="TextBlock" BasedOn="{StaticResource SectionTitle}">
+            <Setter Property="Margin" Value="0,14,0,10" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,20,24,32" MaxWidth="1050" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Make Muvy yours. Everything is stored locally." Style="{StaticResource PageHeaderSubtle}" Margin="0,4,0,6" />
+
+            <TextBlock Text="Appearance" Style="{StaticResource SectionHead}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <TextBlock Text="Theme" Style="{StaticResource SettingTitle}" />
+                    <TextBlock Text="Five complete themes. The change applies instantly." Style="{StaticResource SettingHint}" />
+                    <ItemsControl ItemsSource="{Binding ThemeOptions}" Margin="0,12,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Style="{StaticResource ThemeOption}" Margin="0,0,10,10"
+                                             IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                                    <StackPanel Width="150">
+                                        <Border Height="52" CornerRadius="7" Background="{Binding Background}" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Border Width="46" Height="6" CornerRadius="3" Background="{Binding Accent}"
+                                                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                                <Border Width="30" Height="30" CornerRadius="6" Background="{Binding Surface}"
+                                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" />
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </RadioButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,4">
+                        <StackPanel>
+                            <TextBlock Text="Collapse sidebar" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Use a narrow icon rail to give your music more room." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding SidebarCollapsed}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Animations" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Subtle page transitions and hover motion." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AnimationsEnabled}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Show artwork in song lists" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Hide thumbnails if you prefer a denser list." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowListArtwork}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Show artwork in Now Playing" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="The large cover on the expanded player." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowNowPlayingArtwork}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Playback" Style="{StaticResource SectionHead}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <TextBlock Text="Audio device" Style="{StaticResource SettingTitle}" />
+                    <TextBlock Text="Choose where Muvy sends sound. Devices come from Windows." Style="{StaticResource SettingHint}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" MinWidth="280" DisplayMemberPath="Name" />
+                        <Button Command="{Binding RefreshDevicesCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="12,8" Content="Refresh" />
+                    </StackPanel>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Default volume" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Applied when Muvy starts." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <Slider Width="180" Minimum="0" Maximum="100" Value="{Binding DefaultVolume}" />
+                            <TextBlock Text="{Binding DefaultVolumeText}" Style="{StaticResource MutedText}" Width="44" TextAlignment="Right" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Crossfade between tracks" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="The next song fades in while the current one ends. 0 disables crossfade." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <Slider Width="180" Minimum="0" Maximum="12" TickFrequency="0.5" Value="{Binding CrossfadeSeconds}" />
+                            <TextBlock Text="{Binding CrossfadeText}" Style="{StaticResource MutedText}" Width="54" TextAlignment="Right" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Playback speed" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Slow down or speed up. Pitch follows the speed." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <Slider Width="180" Minimum="0.5" Maximum="2" TickFrequency="0.05" Value="{Binding PlaybackSpeed}" />
+                            <TextBlock Text="{Binding PlaybackSpeedText}" Style="{StaticResource MutedText}" Width="54" TextAlignment="Right" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Gapless playback" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Start the next track without a decoder pause." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding GaplessPlayback}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Equalizer" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="{Binding EqualizerSummary}" Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding EqualizerEnabled}" Margin="0,0,10,0" />
+                            <Button Command="{Binding EqualizerCommand}" Content="Open equalizer" Style="{StaticResource SecondaryButton}" Padding="14,8" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Sleep timer" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="{Binding SleepTimerText, StringFormat=Remaining: {0}}" Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <Button Command="{Binding SleepTimerCommand}" Content="Set timer" Style="{StaticResource SecondaryButton}" Padding="14,8" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Library" Style="{StaticResource SectionHead}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <TextBlock Text="Music folders" Style="{StaticResource SettingTitle}" />
+                    <TextBlock Text="Muvy scans each folder and every subfolder. Add as many as you like." Style="{StaticResource SettingHint}" />
+                    <ItemsControl ItemsSource="{Binding Folders}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Path Data="{StaticResource IconFolder}" Width="14" Height="14" Stretch="Uniform"
+                                          Fill="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding}" Style="{StaticResource MutedText}" Margin="8,0,8,0"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Style="{StaticResource RowActionButton}" ToolTip="Remove folder"
+                                            Command="{Binding DataContext.RemoveFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
+                                        <Path Data="{StaticResource IconClose}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource TextTertiaryBrush}" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="No folders yet. Add one to fill your library." Margin="0,6,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Folders.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Command="{Binding AddFolderCommand}" Content="Add folder" Style="{StaticResource PrimaryButton}" Padding="14,8" FontSize="12" />
+                        <Button Command="{Binding ImportFilesCommand}" Content="Import files" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="14,8" FontSize="12" />
+                        <Button Command="{Binding RescanCommand}" Content="Rescan library" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="14,8" FontSize="12" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding LibrarySummary}" Style="{StaticResource CaptionText}" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding MissingText}" Style="{StaticResource CaptionText}" />
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Read embedded artwork" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Extract cover images from the audio tags during a scan." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ReadEmbeddedArtwork}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Use folder artwork" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Look for cover.jpg, folder.jpg or the first image in the album folder." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding UseFolderArtwork}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Scan on startup" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Check your folders for new or missing files each time Muvy opens." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding RescanOnStartup}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Artwork cache" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="{Binding CacheText}" Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Command="{Binding ClearCacheCommand}" Content="Clear cache" Style="{StaticResource GhostButton}" Padding="12,7" FontSize="12" Margin="0,0,8,0" />
+                            <Button Command="{Binding FindDuplicatesCommand}" Content="Find duplicates" Style="{StaticResource GhostButton}" Padding="12,7" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Application" Style="{StaticResource SectionHead}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Start Muvy with Windows" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Opens quietly in the system tray when you sign in." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding StartWithWindows}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Minimize to tray" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Keep playing when the window is minimized." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding MinimizeToTray}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Close to tray" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Closing the window hides Muvy instead of stopping it." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CloseToTray}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Desktop notifications" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Show a tray notification when a new track starts." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowNotifications}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Media key and global shortcuts" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="Ctrl+Alt+Space, Left, Right, Up and Down control playback from any app." Style="{StaticResource SettingHint}" />
+                        </StackPanel>
+                        <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding GlobalHotkeysEnabled}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Library database" Style="{StaticResource SettingTitle}" />
+                            <TextBlock Text="{Binding DatabaseText}" Style="{StaticResource SettingHint}" />
+                            <TextBlock Text="{Binding AppFolder}" Style="{StaticResource CaptionText}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" MaxWidth="520" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Command="{Binding BackupCommand}" Content="Back up" Style="{StaticResource GhostButton}" Padding="12,7" FontSize="12" Margin="0,0,8,0" />
+                            <Button Command="{Binding RestoreCommand}" Content="Restore" Style="{StaticResource GhostButton}" Padding="12,7" FontSize="12" Margin="0,0,8,0" />
+                            <Button Command="{Binding OpenDataFolderCommand}" Content="Open folder" Style="{StaticResource GhostButton}" Padding="12,7" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="About" Style="{StaticResource SectionHead}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="64" Height="64" CornerRadius="16" Background="{DynamicResource AccentGradientBrush}">
+                        <Path Data="{StaticResource IconMusic}" Width="30" Height="30" Stretch="Uniform" Fill="White"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding VersionText}" Style="{StaticResource CardTitle}" FontSize="17" />
+                        <TextBlock Text="A premium local music player for Windows. No accounts. No streaming. No ads." Style="{StaticResource SettingHint}" />
+                        <TextBlock Text="Third-party components are listed in LICENSES in the installation folder." Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Command="{Binding ResetSettingsCommand}" Content="Reset settings" Style="{StaticResource DangerButton}" Padding="14,8" FontSize="12" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

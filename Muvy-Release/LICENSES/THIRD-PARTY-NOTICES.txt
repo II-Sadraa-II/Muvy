@@ -1,0 +1,55 @@
+MUVY THIRD-PARTY NOTICES
+========================
+
+Muvy is an independent local music player.
+Copyright © 2026 Muvy. All rights reserved.
+
+Muvy includes or links the following third-party components:
+
+1. NAudio 3.3.0 — MIT License
+   Copyright © Mark Heath and contributors
+   https://github.com/naudio/NAudio
+   License text: MIT.txt
+
+2. NAudio.Vorbis 3.0.0 — MIT License
+   Copyright © Andrew Ward and contributors
+   https://github.com/naudio/Vorbis
+   License text: MIT.txt
+
+3. TagLibSharp 2.3.0 — GNU Lesser General Public License 2.1 only
+   Copyright © TagLib# contributors
+   https://github.com/mono/taglib-sharp
+   License text: LGPL-2.1.txt
+   TagLibSharp is used as an unmodified library. Muvy's own source is included in
+   the Source folder so the combined work can be relinked as permitted by the LGPL.
+
+4. Microsoft.Data.Sqlite 10.0.16 — MIT License
+   Copyright © .NET Foundation and contributors
+   https://learn.microsoft.com/dotnet/standard/data/sqlite/
+   License text: MIT.txt
+
+5. CommunityToolkit.Mvvm 8.4.2 — MIT License
+   Copyright © .NET Foundation and contributors
+   https://github.com/CommunityToolkit/dotnet
+   License text: MIT.txt
+
+6. SQLite — Public Domain
+   https://www.sqlite.org/copyright.html
+   SQLite is embedded through Microsoft.Data.Sqlite and SQLitePCLRaw.
+
+7. SQLitePCLRaw (transitive) — Apache License 2.0
+   Copyright © Eric Sink and contributors
+   https://github.com/ericsink/SQLitePCLRaw
+   License: https://www.apache.org/licenses/LICENSE-2.0
+
+8. .NET 10 runtime (self-contained build) — MIT License
+   Copyright © .NET Foundation and contributors
+   https://github.com/dotnet/runtime
+   License text: MIT.txt
+
+9. Inno Setup (used to build the installer, not included in the installed application)
+   Copyright © Jordan Russell and contributors
+   https://jrsoftware.org/isinfo.php
+
+The Muvy name, logo and application artwork are original to this project.
+No Spotify branding, logo, audio or proprietary assets are used.
