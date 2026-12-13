@@ -25,7 +25,7 @@ public partial class EqualizerDialog : Window
         BuildBands();
         LoadPresets(settings.EqualizerPreset);
         EnableBox.IsChecked = settings.EqualizerEnabled;
-        for (int i = 0; i < 10; i++) _sliders[i].Value = settings.EqualizerGains[i];
+        for (int i = 0; i < 10; i++) _sliders[i].Value = i < settings.EqualizerGains.Length ? settings.EqualizerGains[i] : 0;
     }
 
     public double[] Gains { get; private set; } = new double[10];
@@ -58,9 +58,10 @@ public partial class EqualizerDialog : Window
                 IsSnapToTickEnabled = false,
                 VerticalAlignment = VerticalAlignment.Center
             };
+            int bandIndex = i;
             slider.ValueChanged += (_, _) =>
             {
-                if (_labels[i] is not null) _labels[i].Text = $"{slider.Value:+0.0;-0.0;0.0} dB";
+                if (_labels[bandIndex] is not null) _labels[bandIndex].Text = $"{slider.Value:+0.0;-0.0;0.0} dB";
                 if (!_loading) PresetCombo.SelectedItem = "Custom";
             };
             Grid.SetColumn(slider, 1);
@@ -106,7 +107,7 @@ public partial class EqualizerDialog : Window
         if (_profiles.TryGetValue(name, out var custom)) gains = custom;
         if (name == "Custom") return;
         _loading = true;
-        for (int i = 0; i < 10; i++) _sliders[i].Value = Math.Clamp(gains[i], Equalizer.MinGain, Equalizer.MaxGain);
+        for (int i = 0; i < 10; i++) _sliders[i].Value = Math.Clamp(i < gains.Length ? gains[i] : 0, Equalizer.MinGain, Equalizer.MaxGain);
         _loading = false;
         if (updateSelection) PresetCombo.SelectedItem = name;
     }

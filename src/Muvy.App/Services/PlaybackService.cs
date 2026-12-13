@@ -309,10 +309,30 @@ public sealed class PlaybackService : ObservableObject, IDisposable
         HistoryChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>Reloads the planner with the full library (keeping the current song),
+    /// so playback can continue instead of dead-ending when a small context
+    /// (e.g. a one-song artist or playlist) runs out.</summary>
+    private bool LoadLibraryContext()
+    {
+        try
+        {
+            var all = _songs.GetAll().Where(s => !s.IsMissing).ToList();
+            if (all.Count == 0) return false;
+            if (_current is not null && all.Count == 1 && all[0].Id == _current.Id) return false;
+            var start = _current is not null && all.Any(s => s.Id == _current.Id) ? _current : null;
+            _planner.Load(all, start);
+            return true;
+        }
+        catch { return false; }
+    }
+
+    private Song? ContinueWithLibrary() => LoadLibraryContext() ? _planner.Next(false) : null;
+
     private void OnPlaybackEnded()
     {
         if (!_isPlaying) return;
         var next = _planner.Next(true);
+        if (next is null) next = ContinueWithLibrary();
         if (next is not null)
         {
             StartSong(next, 0);
@@ -364,6 +384,7 @@ public sealed class PlaybackService : ObservableObject, IDisposable
     {
         if (_current is null) return;
         var next = _planner.Next(automatic: !manual);
+        if (next is null) next = ContinueWithLibrary();
         if (next is null)
         {
             StopInternal();
@@ -381,6 +402,8 @@ public sealed class PlaybackService : ObservableObject, IDisposable
             return;
         }
         var previous = _planner.Previous();
+        if (previous is null && LoadLibraryContext())
+            previous = _planner.PreviousFromUpcoming();
         if (previous is not null) StartSong(previous, 0);
         else Seek(0);
     }

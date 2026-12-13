@@ -114,6 +114,18 @@ public sealed class QueuePlanner
         return previous;
     }
 
+    /// <summary>Steps back to the last upcoming track (used when there is no history yet,
+    /// e.g. right after continuing playback from the full library).</summary>
+    public Song? PreviousFromUpcoming()
+    {
+        if (_upcoming.Count == 0) return null;
+        var previous = _upcoming[^1];
+        _upcoming.RemoveAt(_upcoming.Count - 1);
+        if (_current is not null) _upcoming.Insert(0, _current);
+        _current = previous;
+        return previous;
+    }
+
     public void SetCurrent(Song song)
     {
         _current = song;
