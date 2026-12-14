@@ -22,37 +22,37 @@ directly without installing.
 
 ## Features
 
-- **Local library** — import files or folders, recursive scanning, multiple folders,
+- **Local library** â€” import files or folders, recursive scanning, multiple folders,
   rescan, missing-file detection, duplicate detection, metadata editing and artwork cache.
-- **Formats** — MP3, WAV, FLAC, AAC, M4A, OGG and WMA. OGG uses NAudio.Vorbis; the
+- **Formats** â€” MP3, WAV, FLAC, AAC, M4A, OGG and WMA. OGG uses NAudio.Vorbis; the
   other formats use the Windows Media Foundation codecs included with Windows 10/11.
-- **Playback** — persistent player bar, play/pause, previous/next, seek, volume,
+- **Playback** â€” persistent player bar, play/pause, previous/next, seek, volume,
   shuffle, repeat off/one/all, gapless preloading, crossfade, playback speed,
   sleep timer and a live spectrum visualizer. Playback continues while you browse.
 - **10-band equalizer** with presets and custom profiles. Filters are applied to the
   real audio stream, not only drawn on screen.
-- **Playlists** — create, rename, delete, duplicate, add/remove songs, drag to reorder,
+- **Playlists** â€” create, rename, delete, duplicate, add/remove songs, drag to reorder,
   custom artwork, total duration and count, M3U import/export.
-- **Queue** — view and edit upcoming tracks, play next, add to queue, remove, reorder,
+- **Queue** â€” view and edit upcoming tracks, play next, add to queue, remove, reorder,
   clear, auto-save and restore.
-- **Now Playing** — large artwork, animated artwork-derived backdrop, lyrics from
+- **Now Playing** â€” large artwork, animated artwork-derived backdrop, lyrics from
   embedded tags or a `.lrc`/lyrics file, queue access and visualization.
-- **Library pages** — Home dashboard, Songs, Albums, album detail, Artists, artist
+- **Library pages** â€” Home dashboard, Songs, Albums, album detail, Artists, artist
   detail, Playlists, playlist detail, search, Liked Songs and Listening History.
-- **Direct-URL downloads** — paste a direct audio link, choose a folder, watch the
+- **Direct-URL downloads** â€” paste a direct audio link, choose a folder, watch the
   progress and cancel if needed. Muvy saves the file and imports it into your library.
-- **Five themes** — Midnight, Aurora, Pure, Emerald and Glass. Themes apply instantly
+- **Five themes** â€” Midnight, Aurora, Pure, Emerald and Glass. Themes apply instantly
   and are remembered after restart. Glass uses layered translucent surfaces.
-- **Windows integration** — system tray with playback menu, minimize to tray, optional
+- **Windows integration** â€” system tray with playback menu, minimize to tray, optional
   startup with Windows, global media keys, Windows media session (SMTC) and desktop
   notifications.
-- **Settings** — appearance, sidebar, animations, artwork options, audio device,
+- **Settings** â€” appearance, sidebar, animations, artwork options, audio device,
   crossfade, default volume, speed, equalizer, music folders, rescanning, artwork cache,
   database backup/restore, startup, tray, notifications and shortcuts.
 
 ## Themes
 
-Exactly five built-in themes, selectable in **Settings → Appearance**:
+Ten built-in themes, selectable in **Settings â†’ Appearance**:
 
 | Theme | Look |
 | --- | --- |
@@ -61,24 +61,29 @@ Exactly five built-in themes, selectable in **Settings → Appearance**:
 | Pure | White surfaces, dark text, minimal accent |
 | Emerald | Forest green surfaces, emerald highlight |
 | Glass | Translucent layered panels with a cool glow |
+| Crimson Noir | Obsidian black, bold crimson accent, cinematic |
+| Arctic Wave | Deep navy blues, ice-blue accent, futuristic |
+| Royal Gold | Obsidian and charcoal, champagne gold luxury |
+| Sunset Ember | Warm charcoal and brown, burnt-orange glow |
+| Deep Ocean | Deep navy-teal depths, turquoise accent |
 
 ## Keyboard and media keys
 
-- `Space` — play/pause (when a text box is not focused)
-- Media Play/Pause, Next Track and Previous Track keys — work globally through the
+- `Space` â€” play/pause (when a text box is not focused)
+- Media Play/Pause, Next Track and Previous Track keys â€” work globally through the
   Windows media session
-- `Ctrl+F` — focus library search on the current page
-- `Esc` — clear the search box or close an overlay
-- `Enter` — run the top search
+- `Ctrl+F` â€” focus library search on the current page
+- `Esc` â€” clear the search box or close an overlay
+- `Enter` â€” run the top search
 
 ## Data and privacy
 
 Everything is stored under `%LOCALAPPDATA%\Muvy`:
 
-- `muvy.db` — SQLite database (library index, playlists, likes, history, queue, settings)
-- `artwork\` — cached cover art
-- `playlist-artwork\` — custom playlist covers
-- `muvy-error.log` — only created if an unhandled error occurs
+- `muvy.db` â€” SQLite database (library index, playlists, likes, history, queue, settings)
+- `artwork\` â€” cached cover art
+- `playlist-artwork\` â€” custom playlist covers
+- `muvy-error.log` â€” only created if an unhandled error occurs
 
 The database stores file paths and metadata, never audio data. Settings offers database
 backup/restore. Deleting this folder resets Muvy to a fresh state; the music files are
@@ -152,4 +157,4 @@ uses a real OGG Vorbis asset, and checks:
 ## Licenses
 
 Muvy is an independent application. Third-party components and their licenses are listed
-in `LICENSES/`. Muvy itself is Copyright © 2026 and all rights are reserved.
+in `LICENSES/`. Muvy itself is Copyright Â© 2026 and all rights are reserved.

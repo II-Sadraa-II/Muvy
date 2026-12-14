@@ -2,10 +2,14 @@ using System.Windows;
 
 namespace Muvy.App.Services;
 
-/// <summary>Central theme resource system. Exactly five built-in themes, applied instantly.</summary>
+/// <summary>Central theme resource system. Ten built-in themes, applied instantly.</summary>
 public sealed class ThemeService
 {
-    public static readonly string[] Themes = { "Midnight", "Aurora", "Pure", "Emerald", "Glass" };
+    public static readonly string[] Themes =
+    {
+        "Midnight", "Aurora", "Pure", "Emerald", "Glass",
+        "Crimson Noir", "Arctic Wave", "Royal Gold", "Sunset Ember", "Deep Ocean"
+    };
 
     private ResourceDictionary? _current;
 
@@ -17,7 +21,8 @@ public sealed class ThemeService
         if (!Themes.Contains(name)) name = "Midnight";
         var app = Application.Current;
         if (app is null) return;
-        var uri = new Uri($"Themes/{name}.xaml", UriKind.Relative);
+        // Display names may contain spaces ("Crimson Noir"); theme files omit them.
+        var uri = new Uri($"Themes/{name.Replace(" ", "")}.xaml", UriKind.Relative);
         var dictionary = new ResourceDictionary { Source = uri };
         var merged = app.Resources.MergedDictionaries;
 

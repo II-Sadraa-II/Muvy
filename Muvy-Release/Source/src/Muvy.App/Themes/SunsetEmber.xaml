@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="AccentColor">#E87532</Color>
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#171311" />
+    <SolidColorBrush x:Key="TopBarBrush" Color="#13100E" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#100D0C" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#251A16" />
+    <SolidColorBrush x:Key="CardBrush" Color="#322824" />
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#413834" />
+    <SolidColorBrush x:Key="ElevatedBrush" Color="#3B312D" />
+    <SolidColorBrush x:Key="PlayerBarBrush" Color="#1C1513" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFF4EA" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B8A397" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#84756D" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#E87532" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#EC8B53" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#502E1C" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#2A1509" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#5B453A" />
+    <SolidColorBrush x:Key="CardStrokeBrush" Color="#18FFFFFF" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#402C22" />
+    <SolidColorBrush x:Key="SelectedBrush" Color="#5C331E" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#302522" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#CC120F0E" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FF5A4E" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#3DDC97" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#7B6960" />
+    <SolidColorBrush x:Key="ScrollTrackBrush" Color="#1E1614" />
+    <SolidColorBrush x:Key="SeekTrackBrush" Color="#7B6960" />
+    <SolidColorBrush x:Key="InputBrush" Color="#2E231F" />
+    <SolidColorBrush x:Key="ControlBrush" Color="#9D8F88" />
+    <SolidColorBrush x:Key="ShadowBrush" Color="#66000000" />
+    <SolidColorBrush x:Key="GlassTintBrush" Color="#10FFFFFF" />
+    <LinearGradientBrush x:Key="HeaderGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#69412C" Offset="0" />
+        <GradientStop Color="#171311" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EB884F" Offset="0" />
+        <GradientStop Color="#FFB347" Offset="1" />
+    </LinearGradientBrush>
+</ResourceDictionary>

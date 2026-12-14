@@ -27,7 +27,6 @@ public sealed class AppSettings
     public bool UseFolderArtwork { get; set; } = true;
     public bool WatchFolders { get; set; } = true;
     public int ArtworkCacheLimitMb { get; set; } = 500;
-    public string? DownloadFolder { get; set; }
 
     // Application
     public bool StartWithWindows { get; set; }
@@ -52,7 +51,7 @@ public sealed class AppSettings
         DefaultVolume = Math.Clamp(DefaultVolume, 0, 100);
         PlaybackSpeed = Math.Clamp(PlaybackSpeed, 0.5, 2.0);
         ArtworkCacheLimitMb = Math.Clamp(ArtworkCacheLimitMb, 50, 5000);
-        var themes = new[] { "Midnight", "Aurora", "Pure", "Emerald", "Glass" };
+        var themes = new[] { "Midnight", "Aurora", "Pure", "Emerald", "Glass", "Crimson Noir", "Arctic Wave", "Royal Gold", "Sunset Ember", "Deep Ocean" };
         if (!themes.Contains(Theme)) Theme = "Midnight";
     }
 }

@@ -687,7 +687,12 @@ public sealed class SettingsViewModel : PageViewModel
             new("Aurora", "Purple and electric blue neon on deep night.", "#0A0714", "#9B5CFF", "#1A1231", this),
             new("Pure", "Bright, clean and minimal for daylight listening.", "#FBFBFD", "#5B4BF5", "#FFFFFF", this),
             new("Emerald", "Dark forest greens with a luminous emerald accent.", "#08130F", "#2ED08A", "#102820", this),
-            new("Glass", "Translucent layered panels with a cool violet glow.", "#1B1B2B", "#8B7BFF", "#3D23233A", this)
+            new("Glass", "Translucent layered panels with a cool violet glow.", "#1B1B2B", "#8B7BFF", "#3D23233A", this),
+            new("Crimson Noir", "Obsidian black with a bold crimson accent. Cinematic and dramatic.", "#101012", "#DC3545", "#19191D", this),
+            new("Arctic Wave", "Deep navy blues with an ice-blue accent. Clean and futuristic.", "#0B1424", "#69CFFF", "#14243A", this),
+            new("Royal Gold", "Obsidian and charcoal with champagne gold. Luxury and elegance.", "#111111", "#D6B66D", "#1C1B19", this),
+            new("Sunset Ember", "Warm charcoal and brown with a burnt-orange glow. Atmospheric sunset tones.", "#171311", "#E87532", "#251A16", this),
+            new("Deep Ocean", "Deep navy-teal depths with a turquoise accent. Underwater calm.", "#081820", "#25C6B5", "#102B32", this)
         };
         UpdateThemeSelection();
 

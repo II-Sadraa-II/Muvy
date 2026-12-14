@@ -28,7 +28,7 @@
             <Border Style="{StaticResource SettingsCard}">
                 <StackPanel>
                     <TextBlock Text="Theme" Style="{StaticResource SettingTitle}" />
-                    <TextBlock Text="Five complete themes. The change applies instantly." Style="{StaticResource SettingHint}" />
+                    <TextBlock Text="Ten complete themes. The change applies instantly." Style="{StaticResource SettingHint}" />
                     <ItemsControl ItemsSource="{Binding ThemeOptions}" Margin="0,12,0,0">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
