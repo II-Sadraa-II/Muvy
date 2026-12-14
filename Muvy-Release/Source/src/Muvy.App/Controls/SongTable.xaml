@@ -73,9 +73,7 @@
                                         <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
                                             <Setter Property="Visibility" Value="Visible" />
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding ShowNumber}" Value="True">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
+                                                <!-- Number always shows (playlists included); only the current row hides it for the play/pause indicator. -->
                                                 <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                 </DataTrigger>
@@ -165,7 +163,7 @@
                                         </Path.Style>
                                     </Path>
                                 </Button>
-                                <Button Style="{StaticResource RowActionButton}" ToolTip="More">
+                                <Button Style="{StaticResource RowActionButton}" ToolTip="More" Click="MoreButton_Click">
                                     <Button.ContextMenu>
                                         <ContextMenu>
                                             <MenuItem Header="Play" Command="{Binding PlacementTarget.DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />

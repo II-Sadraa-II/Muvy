@@ -9,7 +9,15 @@ public sealed class BoolToVisibilityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        bool flag = value is true;
+        // Accept booleans and numeric counts (e.g. Collection.Count bindings):
+        // a positive count means "has items" -> true.
+        bool flag = value switch
+        {
+            true => true,
+            int n => n > 0,
+            long l => l > 0,
+            _ => false
+        };
         if (string.Equals(parameter as string, "invert", StringComparison.OrdinalIgnoreCase)) flag = !flag;
         return flag ? Visibility.Visible : Visibility.Collapsed;
     }

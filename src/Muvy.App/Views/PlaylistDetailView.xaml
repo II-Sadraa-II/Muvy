@@ -51,7 +51,7 @@
                                 <TextBlock Text="Add songs" Margin="7,0,0,0" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" />
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource IconButton}" Margin="10,0,0,0" Width="40" Height="40" ToolTip="More playlist actions">
+                        <Button Style="{StaticResource IconButton}" Margin="10,0,0,0" Width="40" Height="40" ToolTip="More playlist actions" Click="MoreButton_Click">
                             <Button.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem Header="Rename playlist" Command="{Binding PlacementTarget.DataContext.RenameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />

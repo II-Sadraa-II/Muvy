@@ -8,10 +8,13 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="TopBarBrush" Color="#33151522" />
     <SolidColorBrush x:Key="SidebarBrush" Color="#2E161624" />
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#3D23233A" />
+    <!-- Surface/Elevated are used for overlays (dialogs, queue panel, menus, popups):
+         keep them near-opaque so page content behind them stays unreadable-free,
+         while the gradient window background still gives the glass feel. -->
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FF23233A" />
     <SolidColorBrush x:Key="CardBrush" Color="#30FFFFFF" />
     <SolidColorBrush x:Key="CardHoverBrush" Color="#48FFFFFF" />
-    <SolidColorBrush x:Key="ElevatedBrush" Color="#4D2A2A40" />
+    <SolidColorBrush x:Key="ElevatedBrush" Color="#FF2A2A40" />
     <SolidColorBrush x:Key="PlayerBarBrush" Color="#40202032" />
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FAFAFF" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C8C6DE" />

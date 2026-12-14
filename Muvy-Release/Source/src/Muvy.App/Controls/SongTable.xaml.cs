@@ -106,6 +106,17 @@ public partial class SongTable : UserControl
         e.Handled = true;
     }
 
+    // The "..." button's menu is attached as a ContextMenu, which WPF only opens
+    // on right-click by default. Open it on left-click too so the button works.
+    private void MoreButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button button && button.ContextMenu is not null)
+        {
+            button.ContextMenu.PlacementTarget = button;
+            button.ContextMenu.IsOpen = true;
+        }
+    }
+
     private static T? FindAncestor<T>(DependencyObject? current) where T : DependencyObject
     {
         while (current is not null)

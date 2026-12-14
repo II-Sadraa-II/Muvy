@@ -320,8 +320,20 @@ public sealed class PlaybackService : ObservableObject, IDisposable
             var all = _songs.GetAll().Where(s => !s.IsMissing).ToList();
             if (all.Count == 0) return false;
             if (_current is not null && all.Count == 1 && all[0].Id == _current.Id) return false;
-            var start = _current is not null && all.Any(s => s.Id == _current.Id) ? _current : null;
-            _planner.Load(all, start);
+            var start = _current is not null ? all.FirstOrDefault(s => s.Id == _current.Id) : null;
+            if (start is not null)
+            {
+                // Rotate the library so playback continues with the songs AFTER the
+                // current one (wrapping only at the very end of the library),
+                // instead of jumping back to the first library song.
+                int idx = all.IndexOf(start);
+                var rotated = all.Skip(idx).Concat(all.Take(idx)).ToList();
+                _planner.Load(rotated, start);
+            }
+            else
+            {
+                _planner.Load(all, null);
+            }
             return true;
         }
         catch { return false; }
