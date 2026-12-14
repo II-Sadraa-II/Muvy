@@ -49,8 +49,7 @@ public sealed class MainViewModel : ObservableObject
             new("artists", "Artists", "IconArtist"),
             new("playlists", "Playlists", "IconPlaylist"),
             new("liked", "Liked Songs", "IconHeart"),
-            new("history", "Listening History", "IconHistory"),
-            new("downloads", "Downloads", "IconDownload")
+            new("history", "Listening History", "IconHistory")
         };
         SettingsNav = new NavItemViewModel("settings", "Settings", "IconSettings");
         SidebarPlaylists = new ObservableCollection<PlaylistTileViewModel>();
@@ -115,7 +114,6 @@ public sealed class MainViewModel : ObservableObject
     public AppServices Services => _s;
     public LibraryService Library => _s.Library;
     public PlaylistService Playlists => _s.Playlists;
-    public DownloadService Downloads => _s.Downloads;
     public PlaybackService Player => _s.Player;
     public ArtworkService Artwork => _s.Artwork;
     public DialogService Dialogs => _s.Dialogs;
@@ -365,7 +363,6 @@ public sealed class MainViewModel : ObservableObject
                 { SourceProvider = () => Library.LikedSongs, EmptyText = "Songs you like will appear here." }); break;
             case "history": Navigate(new SongsViewModel(this, "Listening History", "Recently played tracks, newest first")
                 { SourceProvider = () => Library.Songs.Where(s => s.LastPlayed.HasValue).OrderByDescending(s => s.LastPlayed), ShowClearHistory = true }); break;
-            case "downloads": Navigate(new DownloadsViewModel(this)); break;
             case "settings": Navigate(new SettingsViewModel(this)); break;
             default: Navigate(new HomeViewModel(this)); break;
         }
@@ -380,6 +377,9 @@ public sealed class MainViewModel : ObservableObject
 
     private void SetPage(PageViewModel page)
     {
+        // Navigating always collapses the expanded Now Playing overlay back
+        // to the player bar, so the new page is fully visible.
+        if (_nowPlayingOpen) IsNowPlayingOpen = false;
         CurrentPage = page;
         page.Refresh();
         UpdateNavSelection(page.SectionKey);

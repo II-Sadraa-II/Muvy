@@ -377,6 +377,9 @@ public sealed class MainViewModel : ObservableObject
 
     private void SetPage(PageViewModel page)
     {
+        // Navigating always collapses the expanded Now Playing overlay back
+        // to the player bar, so the new page is fully visible.
+        if (_nowPlayingOpen) IsNowPlayingOpen = false;
         CurrentPage = page;
         page.Refresh();
         UpdateNavSelection(page.SectionKey);
