@@ -34,11 +34,14 @@ public sealed class QueuePlanner
         _upcoming.Clear();
         _history.Clear();
         _current = null;
+        // A new playback context always starts in list order. Shuffle is opt-in
+        // per queue via the shuffle toggle; it must not leak from a previous
+        // context and make Next/Previous/auto-advance feel random.
+        Shuffle = false;
 
         if (startSong is null)
         {
             _upcoming.AddRange(_source);
-            if (Shuffle) ShuffleList(_upcoming);
             return;
         }
 
@@ -46,10 +49,9 @@ public sealed class QueuePlanner
         if (start is null) return;
         _current = start;
         _upcoming.AddRange(_source.Where(s => s.Id != start.Id));
-        if (Shuffle) ShuffleList(_upcoming);
     }
 
-    public void LoadFromRestore(IEnumerable<Song> source, Song? current, IEnumerable<Song> upcoming, bool shuffle, RepeatMode repeat)
+    public void LoadFromRestore(IEnumerable<Song> source, Song? current, IEnumerable<Song> upcoming, RepeatMode repeat)
     {
         _source.Clear();
         _source.AddRange(source.Where(s => !s.IsMissing));
@@ -57,8 +59,19 @@ public sealed class QueuePlanner
         _upcoming.Clear();
         _upcoming.AddRange(upcoming.Where(s => s.Id != current?.Id));
         _history.Clear();
-        Shuffle = shuffle;
+        Shuffle = false;
         Repeat = repeat;
+    }
+
+    /// <summary>Syncs the planner after the engine advanced on its own (gapless/crossfade
+    /// hand-off): records the finished song in history so Previous works, removes the
+    /// promoted song from upcoming, and makes it current.</summary>
+    public void AdvanceTo(Song song)
+    {
+        if (_current is not null && _current.Id != song.Id) PushHistory(_current);
+        _upcoming.RemoveAll(s => s.Id == song.Id);
+        _current = song;
+        if (_source.All(s => s.Id != song.Id)) _source.Add(song);
     }
 
     public Song? PeekNext(bool automatic)
@@ -114,14 +127,16 @@ public sealed class QueuePlanner
         return previous;
     }
 
-    /// <summary>Steps back to the last upcoming track (used when there is no history yet,
-    /// e.g. right after continuing playback from the full library).</summary>
-    public Song? PreviousFromUpcoming()
+    /// <summary>Steps back to the track before the current one in source (list) order.
+    /// Used when there is no play history yet. Returns null at the start of the list.</summary>
+    public Song? PreviousInSource()
     {
-        if (_upcoming.Count == 0) return null;
-        var previous = _upcoming[^1];
-        _upcoming.RemoveAt(_upcoming.Count - 1);
-        if (_current is not null) _upcoming.Insert(0, _current);
+        if (_current is null) return null;
+        int index = _source.FindIndex(s => s.Id == _current.Id);
+        if (index <= 0) return null;
+        var previous = _source[index - 1];
+        _upcoming.RemoveAll(s => s.Id == previous.Id);
+        _upcoming.Insert(0, _current);
         _current = previous;
         return previous;
     }

@@ -194,7 +194,7 @@ public sealed class PlaybackService : ObservableObject, IDisposable
             {
                 var source = snapshot.SourceSongIds.Where(resolved.ContainsKey).Select(id => resolved[id]).ToList();
                 var upcoming = snapshot.UpcomingSongIds.Where(resolved.ContainsKey).Select(id => resolved[id]).ToList();
-                _planner.LoadFromRestore(source, currentSong, upcoming, snapshot.Shuffle, snapshot.Repeat);
+                _planner.LoadFromRestore(source, currentSong, upcoming, snapshot.Repeat);
                 _current = currentSong;
                 _isLiked = _library.LikedIds.Contains(currentSong.Id);
             }
@@ -263,6 +263,7 @@ public sealed class PlaybackService : ObservableObject, IDisposable
         Position = startSeconds;
         SetIsPlaying(true);
         _planner.SetCurrent(song);
+        OnPropertyChanged(nameof(Shuffle));
         _engine.SetNext(_planner.PeekNext(true));
         try
         {
@@ -288,8 +289,8 @@ public sealed class PlaybackService : ObservableObject, IDisposable
     private void OnEngineAdvanced(Song song)
     {
         // The engine already started this track (gapless or crossfade hand-off).
-        if (_planner.Upcoming.Count > 0 && _planner.Upcoming[0].Id == song.Id) _planner.RemoveUpcomingAt(0);
-        _planner.SetCurrent(song);
+        // AdvanceTo records the finished song in history so Previous steps back correctly.
+        _planner.AdvanceTo(song);
         _current = song;
         _isLiked = _library.LikedIds.Contains(song.Id);
         _position = 0;
@@ -401,9 +402,7 @@ public sealed class PlaybackService : ObservableObject, IDisposable
             Seek(0);
             return;
         }
-        var previous = _planner.Previous();
-        if (previous is null && LoadLibraryContext())
-            previous = _planner.PreviousFromUpcoming();
+        var previous = _planner.Previous() ?? _planner.PreviousInSource();
         if (previous is not null) StartSong(previous, 0);
         else Seek(0);
     }
