@@ -67,11 +67,51 @@
                             </Grid.ColumnDefinitions>
 
                             <Grid Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Number}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"
-                                           Visibility="{Binding ShowNumber, Converter={StaticResource InverseBool}}" />
+                                <!-- Number and play/pause indicator share this cell: exactly one is visible at a time. -->
+                                <TextBlock Text="{Binding Number}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ShowNumber}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                                 <Path Data="{StaticResource IconPlay}" Width="11" Height="11" Stretch="Uniform"
-                                      Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center"
-                                      Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVisibility}}" />
+                                      Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path.Style>
+                                        <Style TargetType="Path">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsPlayingThis}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Path.Style>
+                                </Path>
+                                <Path Data="{StaticResource IconPause}" Width="11" Height="11" Stretch="Uniform"
+                                      Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path.Style>
+                                        <Style TargetType="Path">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsPlayingThis}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Path.Style>
+                                </Path>
                             </Grid>
 
                             <Border Grid.Column="1" Width="40" Height="40" CornerRadius="7" Margin="0,0,12,0"
